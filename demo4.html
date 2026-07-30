@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Journey | DOV.DEV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<!-- Geist Font simulation via Inter/System as it's a specific brand font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --font-geist: 'Inter', sans-serif;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            font-family: var(--font-geist);
+            selection-background-color: #00ff41;
+            selection-color: #000;
+        }
+        .font-headline-md { font-family: var(--font-geist); }
+        .font-headline-lg { font-family: var(--font-geist); }
+        .font-body-base { font-family: var(--font-geist); }
+        .font-code-sm { font-family: 'JetBrains Mono', monospace; }
+        .font-label-caps { font-family: 'JetBrains Mono', monospace; }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.02;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .terminal-header-dot { width: 8px; height: 8px; border-radius: 50%; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b4b37; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#2a2a2a",
+                      "inverse-primary": "#006e16",
+                      "surface-dim": "#131313",
+                      "on-primary-fixed": "#002203",
+                      "on-tertiary-fixed-variant": "#832700",
+                      "secondary-container": "#4b8eff",
+                      "surface-tint": "#00e639",
+                      "outline": "#84967e",
+                      "surface-variant": "#353534",
+                      "surface-container-highest": "#353534",
+                      "surface": "#131313",
+                      "primary-fixed": "#72ff70",
+                      "secondary": "#adc6ff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-container": "#af3700",
+                      "outline-variant": "#3b4b37",
+                      "on-tertiary": "#5c1900",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#e5e2e1",
+                      "on-primary-fixed-variant": "#00530e",
+                      "primary": "#ebffe2",
+                      "error-container": "#93000a",
+                      "on-primary-container": "#007117",
+                      "on-primary": "#003907",
+                      "primary-container": "#00ff41",
+                      "surface-bright": "#3a3939",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-container": "#201f1f",
+                      "tertiary-container": "#ffd3c5",
+                      "on-secondary-fixed-variant": "#004493",
+                      "background": "#131313",
+                      "on-secondary-fixed": "#001a41",
+                      "tertiary": "#fff7f6",
+                      "inverse-surface": "#e5e2e1",
+                      "on-tertiary-fixed": "#390c00",
+                      "on-surface-variant": "#b9ccb2",
+                      "error": "#ffb4ab",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "tertiary-fixed-dim": "#ffb59c",
+                      "on-secondary": "#002e69",
+                      "on-error": "#690005",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-container": "#00285c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed-dim": "#00e639"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-padding": "128px",
+                      "gutter": "32px",
+                      "container-max": "1200px",
+                      "margin-mobile": "20px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter", "sans-serif"],
+                      "code-sm": ["JetBrains Mono", "monospace"],
+                      "label-caps": ["JetBrains Mono", "monospace"],
+                      "headline-lg": ["Inter", "sans-serif"],
+                      "headline-lg-mobile": ["Inter", "sans-serif"],
+                      "body-base": ["Inter", "sans-serif"]
+              },
+              "fontSize": {
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<div class="noise-overlay"></div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="terminal">terminal</span>
+<span class="font-label-caps text-label-caps tracking-tighter text-primary dark:text-primary-fixed">DOV.DEV</span>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Home</a>
+<a class="text-primary dark:text-primary-fixed font-bold font-label-caps text-label-caps hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Journey</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Projects</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-caps text-label-caps hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200" href="#">Skills</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-32 pb-section-padding">
+<div class="max-w-container-max mx-auto px-gutter">
+<!-- Hero Section -->
+<section class="mb-section-padding">
+<div class="flex flex-col gap-6 max-w-3xl">
+<span class="font-code-sm text-code-sm text-primary uppercase tracking-widest px-3 py-1 border border-outline-variant inline-block w-fit bg-surface-container-low">
+                        // THE PATH
+                    </span>
+<h1 class="font-headline-lg text-headline-lg md:text-headline-lg text-on-surface leading-tight">
+                        The Journey from <span class="text-primary-fixed-dim italic">Zero to Code</span>.
+                    </h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-2xl leading-relaxed">
+                        My trajectory into software engineering wasn't a straight line—it was an iterative loop of curiosity, frustration, and the eventual clarity that comes from building. This is the log of how I became the developer I am today.
+                    </p>
+</div>
+</section>
+<!-- Bento Layout Journey Sections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Why Frontend? - Terminal Tab -->
+<div class="md:col-span-7 bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col group hover:border-primary-fixed-dim transition-colors duration-300">
+<div class="flex items-center gap-2 p-4 border-b border-outline-variant bg-surface-container">
+<div class="terminal-header-dot bg-[#FF5F56]"></div>
+<div class="terminal-header-dot bg-[#FFBD2E]"></div>
+<div class="terminal-header-dot bg-[#27C93F]"></div>
+<span class="font-code-sm text-code-sm text-on-surface-variant ml-4">why_frontend.md</span>
+</div>
+<div class="p-8 flex flex-col gap-6">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-3">
+                            The bridge between design and logic
+                        </h3>
+<p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                            I chose the frontend because it’s where the human meets the machine. To me, code isn’t just about execution; it’s about communication. Frontend development allows me to balance the mathematical rigor of logic with the psychological nuance of design.
+                        </p>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div class="p-4 bg-surface border border-outline-variant">
+<span class="font-label-caps text-label-caps text-primary block mb-2">01 / LOGIC</span>
+<p class="text-sm text-on-surface-variant">Complex state management and data orchestration.</p>
+</div>
+<div class="p-4 bg-surface border border-outline-variant">
+<span class="font-label-caps text-label-caps text-primary block mb-2">02 / DESIGN</span>
+<p class="text-sm text-on-surface-variant">Micro-interactions and visual accessibility.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Profile Image / Atmospheric Section -->
+<div class="md:col-span-5 relative min-h-[400px] border border-outline-variant group overflow-hidden">
+<div class="absolute inset-0 z-0 scale-105 group-hover:scale-100 transition-transform duration-700">
+<div class="w-full h-full bg-cover bg-center" data-alt="A moody, high-contrast black and white portrait of a modern software developer in a dark studio setting. The lighting is dramatic, with sharp highlights from a glowing monitor reflecting off metallic surfaces and dark glass. The aesthetic is clean, technical, and professional, mirroring a high-end developer environment with deep blacks and sharp green accents from the DOV.DEV brand palette." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCunKz_zTvpeFHrxxNAqmW89J2mpbpSwB4ZQTg3uFyT6obX_-4uV_-31770KllEPk7vkhNrCtAiWTSGGCOXhgCrFg1C4yol0o1fJktfTrgCAzItuHvJEkNDTy4fv8Tyrnkxvjj0ruODyHdiow0NeSPkohhH92-IeFA4qhGZmW2qk1lVus-bzBYhsHwLXdRQU1M2gy4Q3VVX_iwD0R0g89DQrUaVhi0kQkUulHWjKFtsB5IaTTDwcc8d')"></div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"></div>
+<div class="absolute bottom-6 left-6 z-10">
+<div class="bg-primary px-4 py-2 text-on-primary font-label-caps text-label-caps inline-block">
+                            EST. 2024
+                        </div>
+</div>
+</div>
+<!-- My Mission -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant p-8 flex flex-col gap-6 hover:bg-surface-container-low transition-colors duration-300">
+<span class="material-symbols-outlined text-primary-fixed-dim text-4xl" data-icon="rocket_launch">rocket_launch</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">My Mission</h3>
+<p class="font-body-base text-body-base text-on-surface-variant">
+                        To craft interfaces that don't just look "premium," but are fundamentally accessible and high-performing. I believe the web should be fast by default and usable by everyone.
+                    </p>
+<ul class="flex flex-col gap-3 mt-auto">
+<li class="flex items-center gap-3 font-code-sm text-code-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+                            Accessibility-First
+                        </li>
+<li class="flex items-center gap-3 font-code-sm text-code-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+                            Performant Architecture
+                        </li>
+<li class="flex items-center gap-3 font-code-sm text-code-sm text-on-surface">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="check_circle">check_circle</span>
+                            Scalable Systems
+                        </li>
+</ul>
+</div>
+<!-- Learning in Public -->
+<div class="md:col-span-8 bg-[#141414] border border-outline-variant p-8 relative overflow-hidden group">
+
+<div class="relative z-10 flex flex-col h-full">
+<div class="flex justify-between items-start mb-8">
+<h3 class="font-headline-md text-headline-md text-on-surface">Learning in Public</h3>
+<span class="material-symbols-outlined text-outline" data-icon="share">share</span>
+</div>
+<div class="max-w-2xl">
+<p class="font-body-base text-body-base text-on-surface-variant leading-relaxed mb-6">
+                                I am a firm believer in the "Learn in Public" ethos. Every bug encountered and every solution found is an opportunity to help another developer. My journey is documented through open-source contributions, technical write-ups, and daily commits.
+                            </p>
+<p class="font-body-base text-body-base text-on-surface-variant leading-relaxed">
+                                This transparency keeps me accountable and ensures that my technical growth is shared with the community that taught me everything I know.
+                            </p>
+</div>
+<div class="mt-12 flex gap-4">
+<button class="bg-primary text-on-primary px-6 py-3 font-label-caps text-label-caps hover:scale-[1.02] transition-transform duration-200 flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="history_edu">history_edu</span>
+                                READ BLOG
+                            </button>
+<button class="border border-primary text-primary px-6 py-3 font-label-caps text-label-caps hover:bg-primary/5 transition-colors duration-200">
+                                GITHUB ACTIVITY
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Milestone Timeline -->
+<section class="mt-section-padding">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-on-surface">The Timeline</h2>
+<div class="h-1 w-20 bg-primary-container mt-4"></div>
+</div>
+<div class="space-y-0 border-l border-outline-variant ml-4">
+<!-- Event 1 -->
+<div class="relative pl-12 pb-16">
+<div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary-fixed border-4 border-background"></div>
+<span class="font-label-caps text-label-caps text-primary mb-2 block">2021 — THE SPARK</span>
+<h4 class="font-headline-md text-lg text-on-surface mb-2">First line of code</h4>
+<p class="text-on-surface-variant max-w-xl">Discovered the power of Python for automation. It wasn't pretty, but it worked. The feeling of making a machine solve a problem was addictive.</p>
+</div>
+<!-- Event 2 -->
+<div class="relative pl-12 pb-16">
+<div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-outline-variant border-4 border-background"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2 block">2022 — THE PIVOT</span>
+<h4 class="font-headline-md text-lg text-on-surface mb-2">HTML/CSS Mastery</h4>
+<p class="text-on-surface-variant max-w-xl">Deep dived into the mechanics of the web. Learned that "knowing CSS" is a lifelong pursuit of understanding layouts and browser engines.</p>
+</div>
+<!-- Event 3 -->
+<div class="relative pl-12">
+<div class="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-outline-variant border-4 border-background"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2 block">2023-PRESENT — THE BUILD</span>
+<h4 class="font-headline-md text-lg text-on-surface mb-2">Full Stack Immersion</h4>
+<p class="text-on-surface-variant max-w-xl">Building complex, state-driven applications with React, TypeScript, and modern backend stacks. Focusing on system design and user experience.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-padding border-t border-outline-variant bg-surface dark:bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col gap-2 mb-8 md:mb-0">
+<span class="font-label-caps text-label-caps text-primary">DOV.DEV</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant opacity-80">© 2024 DOV.DEV | BUILT WITH PRECISION</span>
+</div>
+<div class="flex gap-8">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="#">GITHUB</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="#">LINKEDIN</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth hover micro-interactions
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.classList.add('scale-95');
+                setTimeout(() => el.classList.remove('scale-95'), 100);
+            });
+        });
+
+        // Add a subtle parallax effect to the hero headline
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('h1');
+            if(hero) {
+                hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+    </script>
+</body></html>

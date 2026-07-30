@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projects | DOV.DEV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Geist and JetBrains Mono (simulated via closest available) -->
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&amp;family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --font-geist: 'Inter', sans-serif; /* Proxy for Geist */
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        body {
+            font-family: var(--font-geist);
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .font-headline-md { font-family: var(--font-geist); }
+        .font-headline-lg { font-family: var(--font-geist); }
+        .font-code-sm { font-family: var(--font-mono); }
+        .font-label-caps { font-family: var(--font-mono); text-transform: uppercase; }
+        
+        .noise-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.02;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .terminal-header-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .project-card:hover .glow-effect {
+            opacity: 1;
+        }
+
+        .grid-bg {
+            background-image: radial-gradient(#ffffff05 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#2a2a2a",
+                      "inverse-primary": "#006e16",
+                      "surface-dim": "#131313",
+                      "on-primary-fixed": "#002203",
+                      "on-tertiary-fixed-variant": "#832700",
+                      "secondary-container": "#4b8eff",
+                      "surface-tint": "#00e639",
+                      "outline": "#84967e",
+                      "surface-variant": "#353534",
+                      "surface-container-highest": "#353534",
+                      "surface": "#131313",
+                      "primary-fixed": "#72ff70",
+                      "secondary": "#adc6ff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-container": "#af3700",
+                      "outline-variant": "#3b4b37",
+                      "on-tertiary": "#5c1900",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#e5e2e1",
+                      "on-primary-fixed-variant": "#00530e",
+                      "primary": "#ebffe2",
+                      "error-container": "#93000a",
+                      "on-primary-container": "#007117",
+                      "on-primary": "#003907",
+                      "primary-container": "#00ff41",
+                      "surface-bright": "#3a3939",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-container": "#201f1f",
+                      "tertiary-container": "#ffd3c5",
+                      "on-secondary-fixed-variant": "#004493",
+                      "background": "#131313",
+                      "on-secondary-fixed": "#001a41",
+                      "tertiary": "#fff7f6",
+                      "inverse-surface": "#e5e2e1",
+                      "on-tertiary-fixed": "#390c00",
+                      "on-surface-variant": "#b9ccb2",
+                      "error": "#ffb4ab",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "tertiary-fixed-dim": "#ffb59c",
+                      "on-secondary": "#002e69",
+                      "on-error": "#690005",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-container": "#00285c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed-dim": "#00e639"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-padding": "128px",
+                      "gutter": "32px",
+                      "container-max": "1200px",
+                      "margin-mobile": "20px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "code-sm": ["JetBrains Mono"],
+                      "label-caps": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-base": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<div class="noise-overlay"></div>
+<div class="fixed inset-0 grid-bg pointer-events-none opacity-40"></div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="terminal">terminal</span>
+<span class="font-label-caps text-label-caps tracking-tighter text-primary-fixed">DOV.DEV</span>
+</div>
+<!-- Desktop Nav -->
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Home</a>
+<a class="font-label-caps text-label-caps text-primary-fixed font-bold" href="#">Projects</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Skills</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Contact</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</nav>
+<main class="pt-32 pb-section-padding px-gutter max-w-container-max mx-auto relative z-10">
+<!-- Hero Section for Projects -->
+<header class="mb-20">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/10 border border-primary-container/20 rounded-full mb-6">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-code-sm text-[10px] text-primary-fixed tracking-wide uppercase">In Dev Environment</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg mb-4 text-primary">Current Work.</h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-2xl">
+                A look into the laboratory. I'm currently engineering highly-performant web applications focusing on clean state management, modular architecture, and expressive motion design.
+            </p>
+</header>
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project Card 1: E-commerce UI Study -->
+<article class="project-card group relative bg-surface-container-low/50 backdrop-blur-sm border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/40 hover:-translate-y-1">
+<div class="glow-effect absolute -inset-px bg-gradient-to-br from-primary-container/10 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+<!-- Terminal Header -->
+<div class="flex items-center gap-1.5 px-4 py-2 bg-surface-container-highest/20 border-b border-outline-variant/30">
+<div class="flex gap-1">
+<div class="terminal-header-dot bg-[#FF5F56]"></div>
+<div class="terminal-header-dot bg-[#FFBD2E]"></div>
+<div class="terminal-header-dot bg-[#27C93F]"></div>
+</div>
+<span class="ml-4 font-code-sm text-[10px] text-on-surface-variant/40 tracking-wider">ui_study.tsx</span>
+<span class="ml-auto font-code-sm text-[10px] text-on-surface-variant/20 uppercase">React Component</span>
+</div>
+<!-- Visual Placeholder -->
+<div class="relative h-48 overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLoI28zwE_qlFtDrSZtKSiAg9Bb5vTSbSDZguxhIhTACLLsTrrvvgfPlI4Ru8swML8-M7BaMA1QUdAxSkoK_y9fgFaVo5Db05kARbOv77uWPjYYVCMOMChEbxVJKuk5tB8wx0rkMlGjT5qnRDy727EuOFEBkt0Lm6f7vYra3STmQ9RK_qY39-flrd_QrVZpv621dEnJOfqXMlCzTKg_WP7AVgXq-Q_GFvhHlNpyNOB0vkhUYURiTJI')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-0.5 bg-primary-container/20 backdrop-blur-md text-[9px] font-code-sm text-primary-fixed border border-primary-container/30 rounded-sm">BUILDING_v0.4.2</span>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-xl text-primary-fixed group-hover:text-primary transition-colors">E-commerce UI Study</h3>
+<span class="material-symbols-outlined text-primary-fixed/60 text-lg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" data-icon="open_in_new">open_in_new</span>
+</div>
+<p class="font-body-base text-sm text-on-surface-variant mb-6 line-clamp-3">
+                        Experimenting with complex layout transitions and micro-interactions in a retail context. Focusing on checkout performance and fluid cart animations.
+                    </p>
+<div class="mb-6">
+<span class="block font-label-caps text-[10px] text-outline mb-2 opacity-60">Stack Trace</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">Next.js</span>
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">Framer Motion</span>
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">Tailwind</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed-dim" data-icon="settings_slow_motion">settings_slow_motion</span>
+<span class="font-code-sm text-[10px] text-outline uppercase tracking-wider">Status: Under Development</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Project Card 2: Weather Dashboard -->
+<article class="project-card group relative bg-surface-container-low/50 backdrop-blur-sm border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/40 hover:-translate-y-1">
+<div class="glow-effect absolute -inset-px bg-gradient-to-br from-primary-container/10 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+<!-- Terminal Header -->
+<div class="flex items-center gap-1.5 px-4 py-2 bg-surface-container-highest/20 border-b border-outline-variant/30">
+<div class="flex gap-1">
+<div class="terminal-header-dot bg-[#FF5F56]"></div>
+<div class="terminal-header-dot bg-[#FFBD2E]"></div>
+<div class="terminal-header-dot bg-[#27C93F]"></div>
+</div>
+<span class="ml-4 font-code-sm text-[10px] text-on-surface-variant/40 tracking-wider">weather_api.py</span>
+<span class="ml-auto font-code-sm text-[10px] text-on-surface-variant/20 uppercase">Data Pipeline</span>
+</div>
+<!-- Visual Placeholder -->
+<div class="relative h-48 overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA7OGmZSArbqgaucWUT5bj4J95Sw6CkEzIxmOnoJAVwSKG9iaUIsw6aGzpQcOPMKuPMy0TqUhZEjQsN-SPq6O1dsRDf-8hNAgX5hK4kDx__EUVWQJ-b9rU0nPsd3KauiEWxXR9XkwCOYrtZbJV_3ufBDGxMfeZpfwT0xBpQ_4XgLdYbUMXcrZ-B0cR7V1HI13OIwN0If-IYRa4d5-bB_g1jOn0g-hn-7IwfIKAlwZEha2iHjLuFZXRT')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-0.5 bg-secondary-container/20 backdrop-blur-md text-[9px] font-code-sm text-secondary-fixed-dim border border-secondary-container/30 rounded-sm">REFACTOR_MODE</span>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-xl text-primary-fixed group-hover:text-primary transition-colors">Weather Dashboard</h3>
+<span class="material-symbols-outlined text-primary-fixed/60 text-lg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" data-icon="monitoring">monitoring</span>
+</div>
+<p class="font-body-base text-sm text-on-surface-variant mb-6 line-clamp-3">
+                        A real-time data visualization project using public APIs. Implementing dynamic backgrounds that react to live local weather conditions.
+                    </p>
+<div class="mb-6">
+<span class="block font-label-caps text-[10px] text-outline mb-2 opacity-60">Stack Trace</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">TypeScript</span>
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">D3.js</span>
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">OpenWeather</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed-dim" data-icon="settings_slow_motion">settings_slow_motion</span>
+<span class="font-code-sm text-[10px] text-outline uppercase tracking-wider">Status: Under Development</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Project Card 3: Interactive Task Manager -->
+<article class="project-card group relative bg-surface-container-low/50 backdrop-blur-sm border border-outline-variant/30 rounded-xl overflow-hidden transition-all duration-300 hover:border-primary/40 hover:-translate-y-1">
+<div class="glow-effect absolute -inset-px bg-gradient-to-br from-primary-container/10 to-transparent opacity-0 transition-opacity duration-500 pointer-events-none"></div>
+<!-- Terminal Header -->
+<div class="flex items-center gap-1.5 px-4 py-2 bg-surface-container-highest/20 border-b border-outline-variant/30">
+<div class="flex gap-1">
+<div class="terminal-header-dot bg-[#FF5F56]"></div>
+<div class="terminal-header-dot bg-[#FFBD2E]"></div>
+<div class="terminal-header-dot bg-[#27C93F]"></div>
+</div>
+<span class="ml-4 font-code-sm text-[10px] text-on-surface-variant/40 tracking-wider">tasks_v2.go</span>
+<span class="ml-auto font-code-sm text-[10px] text-on-surface-variant/20 uppercase">Backend Core</span>
+</div>
+<!-- Visual Placeholder -->
+<div class="relative h-48 overflow-hidden bg-surface-container-lowest">
+<div class="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105 opacity-40 mix-blend-luminosity" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBIfN-ef7TKpQKofGcbn6RkgG_nEnmdcb7CFmwsl9NM2SvpBf1L19QyQYn4G5O8P670O9FQrd-xETGRl0nuRbu-qgblRj7K3JcryqdoBEDvRZ2Ow0OcNpAZNJzdk0sI1pkyXbeBwq6-x1qrateG-REw9ZTTNtTWFiOTcsXFAO-vUM6-6r_iNv9pdGjcOAjvB3K2Vb7CdqZA0b27Ff_7C4__8upaNQ4h-nudA5DEs6UQDt3UZMTppjnu')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+<div class="absolute top-4 left-4">
+<span class="px-2 py-0.5 bg-tertiary-container/20 backdrop-blur-md text-[9px] font-code-sm text-tertiary-fixed-dim border border-tertiary-container/30 rounded-sm">ALPHA_TEST</span>
+</div>
+</div>
+<div class="p-6 relative">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-xl text-primary-fixed group-hover:text-primary transition-colors">Interactive Task Manager</h3>
+<span class="material-symbols-outlined text-primary-fixed/60 text-lg group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" data-icon="bolt">bolt</span>
+</div>
+<p class="font-body-base text-sm text-on-surface-variant mb-6 line-clamp-3">
+                        Building a high-performance productivity tool with offline-first capabilities and lightning-fast keyboard navigation.
+                    </p>
+<div class="mb-6">
+<span class="block font-label-caps text-[10px] text-outline mb-2 opacity-60">Stack Trace</span>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">React</span>
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">Zustand</span>
+<span class="px-2 py-0.5 bg-surface-container border border-outline-variant/30 font-code-sm text-[11px] text-on-surface-variant">Supabase</span>
+</div>
+</div>
+<div class="pt-4 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-secondary-fixed-dim" data-icon="settings_slow_motion">settings_slow_motion</span>
+<span class="font-code-sm text-[10px] text-outline uppercase tracking-wider">Status: Under Development</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Roadmap / Roadmap Teaser -->
+<section class="mt-32">
+<div class="bg-surface-container-low border border-outline-variant/30 rounded-lg overflow-hidden max-w-4xl mx-auto shadow-2xl">
+<div class="flex items-center justify-between px-4 py-3 bg-surface-container-highest/20 border-b border-outline-variant/30">
+<div class="flex gap-1.5">
+<div class="terminal-header-dot bg-[#FF5F56]"></div>
+<div class="terminal-header-dot bg-[#FFBD2E]"></div>
+<div class="terminal-header-dot bg-[#27C93F]"></div>
+</div>
+<span class="font-code-sm text-[10px] text-primary-fixed tracking-[0.2em] uppercase">system_roadmap.md</span>
+<div class="w-12 h-0.5 bg-outline-variant/20"></div>
+</div>
+<div class="p-8 font-code-sm text-sm text-on-surface-variant space-y-4">
+<p class="text-primary-container/80 flex items-center gap-2">
+<span class="text-primary-fixed">$</span> git log --oneline --graph
+</p>
+<p class="flex items-center gap-3"><span class="text-primary-fixed">*</span> <span class="text-outline text-xs">7f4d2a1</span> <span class="text-primary-fixed">(HEAD -&gt; main)</span> Initialize projects/weather_dashboard.dev</p>
+<p class="flex items-center gap-3"><span class="text-outline">*</span> <span class="text-outline text-xs">8e3c1b0</span> Setup project structures and tech stack selection</p>
+<p class="flex items-center gap-3"><span class="text-outline">*</span> <span class="text-outline text-xs">2a1b9c8</span> Defining core architecture and component libraries</p>
+<div class="pt-4 flex items-center gap-2">
+<span class="w-2 h-5 bg-primary animate-pulse"></span>
+<span class="text-[10px] text-outline/40">Ready for commit...</span>
+</div>
+<div class="mt-8 p-6 bg-primary-container/5 border border-primary-container/10 rounded-lg">
+<p class="text-primary-fixed mb-3 text-xs tracking-widest">// MISSION_STATEMENT</p>
+<p class="italic text-on-surface/90 text-base leading-relaxed">"Every project in this laboratory is a pursuit of technical excellence. I focus on the junction of aesthetic precision and code durability."</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 border-t border-outline-variant/30 bg-surface-container-lowest/50 backdrop-blur-md mt-20 relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto gap-12">
+<div class="flex flex-col items-center md:items-start gap-3">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed text-xl" data-icon="terminal">terminal</span>
+<span class="font-label-caps text-label-caps text-primary-fixed tracking-widest">DOV.DEV</span>
+</div>
+<span class="font-code-sm text-[11px] text-on-surface-variant opacity-60 tracking-wider">© 2024 LAB ENVIRONMENT | BUILT WITH PRECISION</span>
+</div>
+<div class="flex gap-12">
+<a class="font-code-sm text-[11px] text-on-surface-variant hover:text-primary transition-all opacity-60 hover:opacity-100 flex items-center gap-2" href="#">
+<span class="w-1 h-1 bg-primary rounded-full"></span> GITHUB
+</a>
+<a class="font-code-sm text-[11px] text-on-surface-variant hover:text-primary transition-all opacity-60 hover:opacity-100 flex items-center gap-2" href="#">
+<span class="w-1 h-1 bg-primary rounded-full"></span> LINKEDIN
+</a>
+<a class="font-code-sm text-[11px] text-on-surface-variant hover:text-primary transition-all opacity-60 hover:opacity-100 flex items-center gap-2" href="#">
+<span class="w-1 h-1 bg-primary rounded-full"></span> SOURCE
+</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for hover glow following mouse
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

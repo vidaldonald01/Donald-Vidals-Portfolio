@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Dev | Portfolio</title>
+    <style>
+        /* CORE VARIABLES AND THEMES */
+        :root {
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --text-color: #111827;
+            --text-muted: #4b5563;
+            --brand-color: #2563eb;
+            --border-color: #e5e7eb;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #111827;
+            --card-bg: #1f2937;
+            --text-color: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+        }
+
+        /* GLOBAL STYLES */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); transition: background 0.3s, color 0.3s; padding-top: 70px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAVIGATION */
+        nav { position: fixed; top: 0; left: 0; width: 100%; height: 70px; background: var(--card-bg); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; z-index: 100; }
+        .logo { font-weight: bold; font-size: 1.25rem; color: var(--brand-color); }
+        .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+        .nav-links a:hover { color: var(--brand-color); }
+        .theme-btn { background: none; border: 1px solid var(--border-color); padding: 0.5rem 1rem; cursor: pointer; border-radius: 20px; color: var(--text-color); font-weight: bold; }
+
+        /* HERO SECTION */
+        .hero { min-height: calc(100vh - 70px); display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; }
+        .hero h1 { font-size: 3.5rem; margin: 1rem 0; color: var(--text-color); }
+        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin-bottom: 2rem; }
+        .btn { padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; display: inline-block; }
+        .btn-primary { background: var(--brand-color); color: white; border: none; }
+        .btn-primary:hover { opacity: 0.9; }
+
+        /* PROJECTS WITH FILTER SYSTEM */
+        .container { max-width: 1100px; margin: 0 auto; padding: 5rem 2rem; }
+        .section-title { text-align: center; margin-bottom: 3rem; font-size: 2rem; }
+        .filter-menu { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; }
+        .filter-btn { padding: 0.5rem 1.5rem; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); border-radius: 20px; cursor: pointer; font-weight: 500; }
+        .filter-btn.active { background: var(--brand-color); color: white; border-color: var(--brand-color); }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; display: block; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); }
+        .card-img { height: 180px; background: #3b82f6; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem; font-weight: bold; }
+        .card-img.green { background: #10b981; }
+        .card-body { padding: 1.5rem; }
+        .card-tag { font-size: 0.75rem; font-weight: bold; color: var(--brand-color); uppercase; }
+        .card-title { margin: 0.5rem 0; font-size: 1.25rem; }
+        .card-text { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+        .hidden { display: none !important; }
+
+        /* CONTACT FORM */
+        form { background: var(--card-bg); border: 1px solid var(--border-color); padding: 2rem; border-radius: 12px; max-width: 500px; margin: 0 auto; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+        input, textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); font-size: 1rem; }
+        input:focus, textarea:focus { border-color: var(--brand-color); outline: none; }
+        .alert { background: #d1fae5; color: #065f46; padding: 1rem; border-radius: 6px; text-align: center; margin-top: 1rem; display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">PORTFOLIO.</div>
+        <div class="nav-links">
+            <a href="#hero">Home</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+            <button class="theme-btn" id="theme-toggle">Theme</button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <span style="color: var(--brand-color); font-weight: bold;">FRONTEND DEVELOPER</span>
+        <h1>Hi, I'm Alex Morgan</h1>
+        <p>I build fully responsive websites, clean components, and interactive user interfaces using modern web technologies.</p>
+        <a href="#projects" class="btn btn-primary">See My Work</a>
+    </section>
+
+    <!-- PROJECTS CONTAINER -->
+    <section id="projects" class="container">
+        <h2 class="section-title">My Projects</h2>
+        
+        <!-- Filter Controls -->
+        <div class="filter-menu">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="react">React</button>
+            <button class="filter-btn" data-filter="vanilla">Vanilla JS</button>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid">
+            <div class="card" data-category="react">
+                <div class="card-img">🛒</div>
+                <div class="card-body">
+                    <div class="card-tag">React Application</div>
+                    <h3 class="card-title">E-Commerce Platform</h3>
+                    <p class="card-text">A full application features dynamic filtering, updating states, and shopping cart functionality.</p>
+                </div>
+            </div>
+
+            <div class="card" data-category="vanilla">
+                <div class="card-img green">☀️</div>
+                <div class="card-body">
+                    <div class="card-tag">Vanilla JavaScript</div>
+                    <h3 class="card-title">Weather Dashboard</h3>
+                    <p class="card-text">Fetches dynamic interface tracking elements via data inputs using pure DOM operations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="container" style="padding-top: 2rem;">
+        <h2 class="section-title">Message Me</h2>
+        <form id="contact-form">
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" required>
+            </div>
+            <div class="form-group">
+                <label>Message</label>
+                <textarea rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            <div id="alert" class="alert">Your message was simulated successfully!</div>
+        </form>
+    </section>
+
+    <!-- CODE SCRIPT EXECUTIONS -->
+    <script>
+        // 1. Light and Dark Toggle Engine
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // 2. Project Interactive Filter Logic
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                buttons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+                cards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // 3. Simulated Contact Form
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const alertBox = document.getElementById('alert');
+            alertBox.style.display = 'block';
+            this.reset();
+            setTimeout(() => { alertBox.style.display = 'none'; }, 4000);
+        });
+    </script>
+</body>
+</html>

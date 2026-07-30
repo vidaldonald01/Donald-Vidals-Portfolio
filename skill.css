@@ -1,0 +1,419 @@
+:root {
+    --green: rgb(32, 241, 32);
+    --white: #fff;
+    --l-grey: rgba(171, 196, 179, 0.725);
+    --l-green: #00ff41;
+    --bg-card: rgba(45, 43, 43, 0.6); /* Slightly darker card base for contrast */
+}
+
+body {
+    background: #1e1e1e; /* Sleeker, darker matrix-dev style background */
+    font-family: monospace;
+    padding: 0px;
+    margin: 0px;
+}
+
+#home-section {
+    padding-top: 120px; /* Gives the navbar breathing room */
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+#navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(19, 19, 19, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    padding: 15px 40px;
+}
+
+#navbar h1 {
+    font-size: 1.31rem;
+    color: var(--green);
+    margin: 0;
+}
+
+#navlink ul {
+    margin: 0;
+    padding: 0;
+}
+
+#navlink li {
+    list-style: none;
+    display: inline-block;
+    padding: 4px 0px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-left: 30px;
+}
+
+#navlink a {
+    text-decoration: none;
+    color: var(--l-grey);
+    transition: all .3s ease;
+}
+
+#navlink a:hover,
+#navlink a.active {
+    color: var(--white);
+    border-bottom: 2px solid var(--l-green);
+    padding-bottom: 4px;
+}
+
+hr {
+    border: 0.05rem solid rgba(0, 255, 65, 0.2);
+    margin: 0;
+}
+
+
+#home-section  h1{
+    color: var(--white);
+    font-size: 2.4rem;
+    letter-spacing: 1.5px;
+}
+
+#home-section  span{
+    color: var(--l-green);
+}
+
+#home-section p{
+    color: var(--l-grey);
+    font-size: 1rem;
+    width: 60%;
+    font-weight: bold;
+}
+
+/* Container wrapper setup */
+.stack-section-container {
+    display: flex;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 40px auto;
+    font-family: sans-serif;
+    color: #ffffff;
+    flex-wrap: wrap; /* Wraps cleanly on mobile devices */
+}
+
+/* Base style for both cards */
+.stack-card {
+    background: #111111;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* Left Box Specifics */
+.terminal-box {
+    flex: 2;
+    min-width: 320px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 0 24px 24px 24px;
+}
+
+.terminal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    margin-bottom: 16px;
+}
+
+.window-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+
+.terminal-title {
+    font-family: monospace;
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+/* 2-Column Grid for Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px 40px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.skill-info h4 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.skill-info .pct {
+    font-size: 0.85rem;
+    color: var(--green); /* Matches your custom green color variable */
+    font-family: monospace;
+}
+
+/* Progress Lines matching pics.jpg */
+.progress-bar {
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+.progress-bar .fill {
+    height: 100%;
+    background: var(--green); /* Your glowing green line accent */
+    border-radius: 2px;
+}
+
+.skill-desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #888888;
+    line-height: 1.4;
+}
+
+/* Right Sprint Box Specifics */
+.sprint-box {
+    flex: 1;
+    min-width: 280px;
+    border: 1px solid rgba(0, 255, 65, 0.2); /* Soft green frame glow */
+    background: linear-gradient(145deg, #111412, #0d0f0e);
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sprint-tag {
+    background: rgba(0, 255, 65, 0.15);
+    color: var(--green);
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    align-self: flex-start;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.sprint-box h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.5rem;
+}
+
+.sprint-text {
+    color: #a0a0a0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 30px 0;
+}
+
+/* Inner Mini Card */
+.inner-progress-card {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: auto; /* Pushes card perfectly to the bottom container edge */
+}
+
+.inner-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inner-title i {
+    color: var(--green);
+    font-size: 1.1rem;
+}
+
+.inner-title h5 {
+    margin: 0 0 2px 0;
+    font-size: 0.95rem;
+}
+
+.inner-title span {
+    font-size: 0.8rem;
+    color: #666666;
+    font-family: monospace;
+}
+
+/* Container layout using flexbox to mimic pls.jpg */
+.philosophy-section-container {
+    display: flex;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 40px auto;
+    color: #ffffff;
+    font-family: sans-serif;
+    flex-wrap: wrap; /* Keeps it responsive on mobile */
+}
+
+/* Base card styling */
+.philosophy-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 32px;
+    box-sizing: border-box;
+}
+
+/* Left Environment Box adjustments */
+.environment-box {
+    flex: 1;
+    min-width: 250px;
+}
+
+.env-title {
+    color: #888888;
+    font-family: monospace;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    margin: 0 0 24px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.env-title i {
+    color: var(--green); /* Uses your signature green icon color */
+}
+
+.env-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.env-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.1rem;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+.env-list li:last-child {
+    margin-bottom: 0;
+}
+
+.env-list li i {
+    color: #666666;
+    font-size: 1.2rem;
+    width: 24px; /* Keeps the spacing perfectly even */
+    text-align: center;
+}
+
+/* Right Content Box adjustments */
+.content-box {
+    flex: 2.5;
+    min-width: 320px;
+    text-align: left;
+}
+
+.content-box h3 {
+    font-size: 1.8rem;
+    margin: 0 0 16px 0;
+    font-weight: 600;
+}
+
+.content-box p {
+    color: #888888;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 0 0 32px 0;
+}
+
+/* Horizontal line of pill tags matching pls.jpg */
+.philosophy-tags {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pill-tag {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 65, 0.15); /* Soft glowing green line border */
+    color: var(--green);
+    font-family: monospace;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 20px; /* Makes them look like perfect pills */
+}
+
+#main-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 24px;
+    background: #0000008b;
+}
+
+/* Brand heading text */
+.footer-brand h2 {
+    font-size: 1.2rem;
+    color: var(--green);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+/* Small precision copyright text */
+.footer-brand .copyright {
+    font-size: 0.75rem;
+    color: var(--l-grey);
+    letter-spacing: 1px;
+}
+
+/* Alignment container for your three links */
+.footer-links {
+    display: flex;
+    gap: 32px; /* Smooth spacing between each link item */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling for individual footer links */
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Adds space between the icon and text */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Interactive Hover state for links */
+.footer-links a:hover {
+    color: var(--white);
+    transform: translateY(-2px); /* Subtle lift effect when hovered */
+}

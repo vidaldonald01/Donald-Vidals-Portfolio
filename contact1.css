@@ -1,0 +1,283 @@
+:root {
+    --green: rgb(32, 241, 32);
+    --white: #fff;
+    --l-grey: rgba(171, 196, 179, 0.725);
+    --l-green: #00ff41;
+    --bg-card: rgba(45, 43, 43, 0.6); /* Slightly darker card base for contrast */
+}
+
+body {
+    background: #1e1e1e; /* Sleeker, darker matrix-dev style background */
+    font-family: monospace;
+    padding: 0px;
+    margin: 0px;
+}
+
+#home-section {
+    padding-top: 120px; /* Gives the navbar breathing room */
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+#navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(19, 19, 19, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    padding: 15px 40px;
+}
+
+#navbar h1 {
+    font-size: 1.31rem;
+    color: var(--green);
+    margin: 0;
+}
+
+#navlink ul {
+    margin: 0;
+    padding: 0;
+}
+
+#navlink li {
+    list-style: none;
+    display: inline-block;
+    padding: 4px 0px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-left: 30px;
+}
+
+#navlink a {
+    text-decoration: none;
+    color: var(--l-grey);
+    transition: all .3s ease;
+}
+
+#navlink a:hover,
+#navlink a.active {
+    color: var(--white);
+    border-bottom: 2px solid var(--l-green);
+    padding-bottom: 4px;
+}
+
+hr {
+    border: 0.05rem solid rgba(0, 255, 65, 0.2);
+    margin: 0;
+}
+
+
+/* Contact Section Wrapper */
+.contact-wrapper {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px; /* Slight padding so it doesn't touch screen edges on mobile */
+    color: #ffffff;
+    font-family: sans-serif;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+/* Adjust title sizing dynamically for smaller screens */
+.contact-title {
+    font-size: calc(1.8rem + 1vw); /* Responsive font scaling */
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 8px 0;
+}
+
+.contact-subtitle {
+    color: #888888;
+    font-family: monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    margin: 0 0 32px 0;
+    line-height: 1.5;
+    word-break: break-word; /* Prevents text overflowing on tiny screens */
+}
+
+/* 2-Column Grid Layout with Flex Wrap */
+.contact-grid {
+    display: flex;
+    gap: 24px;
+    flex-flow: row wrap; /* Allows cards to wrap perfectly */
+    width: 100%;
+}
+
+/* Terminal Window Card (Left) */
+.terminal-form-card {
+    flex: 1.5;
+    min-width: 280px; /* Lowered from 320px to fit standard phone sizes */
+    max-width: 100%;
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.form-header {
+    background: #141414;
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.form-dots {
+    display: flex;
+    gap: 6px;
+    margin-right: 16px;
+}
+
+.f-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.f-red { background: #ff5f56; }
+.f-yellow { background: #ffbd2e; }
+.f-green { background: #27c93f; }
+
+.form-title {
+    font-family: monospace;
+    color: #555555;
+    font-size: 0.85rem;
+}
+
+/* Input Fields Box Content */
+.actual-form {
+    padding: 20px; /* Reduced from 24px to look proportional on mobile */
+    box-sizing: border-box;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-family: monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #888888;
+    margin-bottom: 8px;
+}
+
+/* Crucial Fix: Changed width styles to safe box sizing rules */
+.input-group input, 
+.input-group textarea {
+    width: 100%; 
+    box-sizing: border-box; 
+    background: #ffffff; 
+    border: none;
+    border-radius: 4px;
+    padding: 14px;
+    font-family: monospace;
+    font-size: 1rem;
+    color: #111111;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    box-shadow: 0 0 0 2px var(--green); 
+}
+
+/* Terminal Styled Submit Button */
+.submit-btn {
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-family: monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    max-width: 100%;
+}
+
+.submit-btn:hover {
+    background: rgba(0, 255, 65, 0.08);
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.15);
+}
+
+/* Status Sidebar Card (Right Box) */
+.status-sidebar {
+    flex: 1;
+    min-width: 280px;
+    max-width: 100%;
+    background: #0d0d0d;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 24px;
+    height: max-content;
+    box-sizing: border-box;
+}
+
+.status-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-bottom: 12px;
+}
+
+.pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: #27c93f;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #27c93f;
+}
+
+.status-header h4 {
+    margin: 0;
+    font-family: monospace;
+    color: #cccccc;
+    font-size: 0.85rem;
+}
+
+.status-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.status-item .label {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #555555;
+}
+
+.status-item .value {
+    font-size: 0.95rem;
+    color: #dddddd;
+    word-break: break-all; /* Prevents long emails from pushing the card boundaries */
+}
+
+.status-item .value.highlight a{
+    color: var(--green);
+}

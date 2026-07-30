@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact &amp; Resume // DEV_CORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;family=Geist:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#251a00",
+                    "secondary-container": "#3b4856",
+                    "tertiary-container": "#fec931",
+                    "secondary-fixed-dim": "#bac8d8",
+                    "background": "#0d1516",
+                    "surface-container": "#192122",
+                    "on-surface": "#dce4e5",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#25323e",
+                    "on-surface-variant": "#bac9cc",
+                    "inverse-on-surface": "#2a3233",
+                    "on-primary-container": "#00626e",
+                    "on-secondary-fixed-variant": "#3b4856",
+                    "primary": "#c3f5ff",
+                    "surface-container-highest": "#2e3638",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "on-primary-fixed": "#001f24",
+                    "inverse-primary": "#006875",
+                    "on-tertiary": "#3e2e00",
+                    "on-primary-fixed-variant": "#004f58",
+                    "surface-container-high": "#242b2d",
+                    "outline-variant": "#3b494c",
+                    "on-tertiary-container": "#6f5500",
+                    "tertiary-fixed-dim": "#f3bf26",
+                    "surface": "#0d1516",
+                    "primary-container": "#00e5ff",
+                    "surface-dim": "#0d1516",
+                    "surface-container-lowest": "#080f11",
+                    "surface-container-low": "#151d1e",
+                    "error": "#ffb4ab",
+                    "on-primary": "#00363d",
+                    "surface-variant": "#2e3638",
+                    "inverse-surface": "#dce4e5",
+                    "primary-fixed-dim": "#00daf3",
+                    "secondary-fixed": "#d6e4f5",
+                    "tertiary-fixed": "#ffdf96",
+                    "surface-tint": "#00daf3",
+                    "surface-bright": "#333a3c",
+                    "on-secondary-container": "#a9b6c7",
+                    "tertiary": "#ffeac0",
+                    "primary-fixed": "#9cf0ff",
+                    "on-background": "#dce4e5",
+                    "secondary": "#bac8d8",
+                    "outline": "#849396",
+                    "on-secondary-fixed": "#101d29"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "8px",
+                    "section-gap-desktop": "120px",
+                    "container-max": "1200px",
+                    "section-gap-mobile": "64px"
+            },
+            "fontFamily": {
+                    "display": ["Geist"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-mobile": ["Geist"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Geist"],
+                    "headline-md": ["Geist"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0d1516;
+            color: #dce4e5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .terminal-grid {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(195, 245, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(195, 245, 255, 0.05) 1px, transparent 1px);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 30px 0 rgba(0, 218, 243, 0.15);
+            border-color: #00daf3;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full bg-background/80 backdrop-blur-md z-50 border-b border-outline-variant flex justify-between items-center px-gutter py-4">
+<div class="flex items-center gap-3 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<h1 class="font-display text-headline-md font-bold text-primary tracking-tighter">DEV_CORE</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">PROJECTS</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">STACK</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">EXPERIENCE</a>
+<a class="font-label-caps text-label-caps text-primary font-bold transition-colors duration-200" href="#">CONTACT</a>
+</nav>
+<button class="material-symbols-outlined text-primary cursor-pointer active:scale-95" data-icon="menu">menu</button>
+</header>
+<main class="relative min-h-screen pt-32 pb-section-gap-desktop overflow-hidden">
+<!-- Background Decoration -->
+<div class="absolute inset-0 terminal-grid pointer-events-none opacity-40"></div>
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<!-- Header Section -->
+<div class="mb-section-gap-mobile">
+<div class="flex items-center gap-2 mb-4">
+<span class="font-code-sm text-code-sm text-primary">04 //</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant tracking-[0.2em]">INITIALIZE_COMMUNICATION</span>
+</div>
+<h2 class="font-display text-display md:text-display max-w-2xl">Let's build the next <span class="text-primary">breakthrough</span> together.</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Contact Form Section -->
+<div class="lg:col-span-7 bg-surface-container border border-outline-variant p-8 md:p-12 glow-hover transition-all duration-500">
+<form class="space-y-8">
+<div class="relative group">
+<label class="block font-label-caps text-label-caps text-primary mb-3 uppercase">Sender_Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant px-4 py-4 font-body-md focus:border-primary focus:ring-0 transition-colors outline-none text-on-surface placeholder:text-on-surface-variant/30" placeholder="e.g. Alan Turing" type="text"/>
+</div>
+<div class="relative group">
+<label class="block font-label-caps text-label-caps text-primary mb-3 uppercase">Electronic_Mail</label>
+<input class="w-full bg-surface-container-low border border-outline-variant px-4 py-4 font-body-md focus:border-primary focus:ring-0 transition-colors outline-none text-on-surface placeholder:text-on-surface-variant/30" placeholder="e.g. alan@enigma.io" type="email"/>
+</div>
+<div class="relative group">
+<label class="block font-label-caps text-label-caps text-primary mb-3 uppercase">Transmission_Payload</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant px-4 py-4 font-body-md focus:border-primary focus:ring-0 transition-colors outline-none text-on-surface placeholder:text-on-surface-variant/30 resize-none" placeholder="System message goes here..." rows="5"></textarea>
+</div>
+<button class="w-full md:w-auto bg-primary-container text-on-primary font-label-caps text-label-caps px-12 py-5 flex items-center justify-center gap-3 hover:bg-primary-fixed-dim active:scale-95 transition-all" type="submit">
+<span>SEND_MESSAGE</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+</button>
+</form>
+</div>
+<!-- Resume & Socials Section -->
+<div class="lg:col-span-5 space-y-6">
+<!-- Resume Card -->
+<div class="bg-surface-container-high border border-outline-variant p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[120px]" data-icon="description">description</span>
+</div>
+<h3 class="font-display text-headline-md mb-2">Curriculum Vitae</h3>
+<p class="font-body-md text-on-surface-variant mb-8 max-w-xs">Detailed overview of my technical stack, project history, and academic background.</p>
+<a class="inline-flex items-center gap-3 bg-transparent border border-primary text-primary font-label-caps text-label-caps px-8 py-4 hover:bg-primary/10 transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span>DOWNLOAD_RESUME.PDF</span>
+</a>
+</div>
+<!-- Social Channels -->
+<div class="bg-surface-container-low border border-outline-variant p-8">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant mb-6 tracking-widest uppercase">External_Nodes</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<a class="flex items-center justify-between p-4 bg-surface-container-highest border border-outline-variant hover:border-primary transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="code">code</span>
+<span class="font-label-caps text-label-caps">GITHUB</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="north_east">north_east</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-highest border border-outline-variant hover:border-primary transition-colors group" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="link">link</span>
+<span class="font-label-caps text-label-caps">LINKEDIN</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:translate-x-1 transition-transform" data-icon="north_east">north_east</span>
+</a>
+</div>
+</div>
+<!-- Availability Badge -->
+<div class="flex items-center gap-4 p-6 bg-primary/5 border border-primary/20">
+<div class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</div>
+<p class="font-code-sm text-code-sm text-primary uppercase tracking-tight">System Status: Available for new opportunities</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant w-full">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-12 gap-base mt-section-gap-desktop w-full max-w-container-max mx-auto opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex items-center gap-4">
+<span class="text-primary font-bold font-display text-headline-md tracking-tighter">DEV_CORE</span>
+<span class="font-code-sm text-code-sm text-on-surface-variant">/ /</span>
+<p class="font-code-sm text-code-sm text-on-surface-variant">© 2024 DEV_CORE // ALL RIGHTS RESERVED</p>
+</div>
+<div class="flex gap-8">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="#">GITHUB</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="#">LINKEDIN</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+<!-- Interactive Layer -->
+<div class="fixed bottom-8 left-8 z-40 hidden lg:block">
+<div class="bg-surface-container border border-outline-variant p-4 flex flex-col gap-4">
+<div class="w-1 h-12 bg-primary"></div>
+<p class="font-code-sm text-code-sm text-primary [writing-mode:vertical-lr] rotate-180">LOC: 37.7749° N, 122.4194° W</p>
+</div>
+</div>
+<script>
+        // Micro-interaction for form focus
+        const inputs = document.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').classList.remove('text</script></body></html>

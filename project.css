@@ -1,0 +1,315 @@
+:root {
+    --green: rgb(32, 241, 32);
+    --white: #fff;
+    --l-grey: rgba(171, 196, 179, 0.725);
+    --l-green: #00ff41;
+    --bg-card: rgba(45, 43, 43, 0.6); /* Slightly darker card base for contrast */
+}
+
+body {
+    background: #1e1e1e; /* Sleeker, darker matrix-dev style background */
+    font-family: monospace;
+    padding: 0px;
+    margin: 0px;
+}
+
+#home-section {
+    padding-top: 120px; /* Gives the navbar breathing room */
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+#navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(19, 19, 19, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    padding: 15px 40px;
+}
+
+#navbar h1 {
+    font-size: 1.31rem;
+    color: var(--green);
+    margin: 0;
+}
+
+#navlink ul {
+    margin: 0;
+    padding: 0;
+}
+
+#navlink li {
+    list-style: none;
+    display: inline-block;
+    padding: 4px 0px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-left: 30px;
+}
+
+#navlink a {
+    text-decoration: none;
+    color: var(--l-grey);
+    transition: all .3s ease;
+}
+
+#navlink a:hover,
+#navlink a.active {
+    color: var(--white);
+    border-bottom: 2px solid var(--l-green);
+    padding-bottom: 4px;
+}
+
+hr {
+    border: 0.05rem solid rgba(0, 255, 65, 0.2);
+    margin: 0;
+}
+
+/* The pill-shaped border container */
+.dev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background-color: rgba(0, 255, 65, 0.03);
+    border: 1px solid #00ff41;
+    border-radius: 50px;
+    margin-top: 10px;
+}
+
+/* The green text */
+.badge-text {
+    color: #00ff41;
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* The dot made into a perfect circle */
+.blink-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #00ff41;
+    border-radius: 50%;
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+}
+
+#name {
+    color: var(--green);
+}
+
+#home-section h1 {
+    color: var(--white);
+    font-size: 2.2rem;
+    margin-top: 20px;
+}
+
+#home-section p {
+    color: var(--l-grey);
+    width: 50%;
+    font-weight: 500;
+    font-size: 1rem;
+    line-height: 1.6;
+    padding-bottom: 30px;
+}
+
+/* 🚀 NEW: Grid container wrapping around the project items to keep them side by side */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 30px;
+    padding-bottom: 60px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 💻 REFACTORED: Class item with clean layouts and premium glassmorphism hover transitions */
+.project-dis {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(171, 196, 179, 0.15);
+    border-radius: 14px;
+    overflow: hidden; /* Keeps the video within the rounded borders */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium micro-interaction on card hover */
+.project-dis:hover {
+    transform: translateY(-8px);
+    border-color: var(--l-green);
+    box-shadow: 0 12px 40px rgba(0, 255, 65, 0.1);
+}
+
+.project-dis video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Crops cleanly across equal card heights */
+    background: #000;
+}
+
+.project-dis h1 {
+    font-size: 1.3rem;
+    color: var(--white);
+    padding: 20px 20px 10px 20px;
+    margin: 0;
+}
+
+.project-dis p {
+    font-size: 0.95rem;
+    color: var(--l-grey);
+    line-height: 1.5;
+    padding: 0 20px 25px 20px;
+    margin: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 📱 RESPONSIVENESS: Media Query for Tablets and Mobile Screens */
+@media (max-width: 768px) {
+    #navbar {
+        flex-direction: column; /* Stacks the logo and links on small screens */
+        gap: 12px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+
+    #navlink li {
+        margin: 0 10px; /* Evens out spacing when stacked */
+        font-size: 1rem;
+    }
+
+    #home-section {
+        padding-top: 160px; /* Adds extra padding since the stacked navbar is taller */
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    #home-section h1 {
+        font-size: 1.8rem; /* Shrinks the heading slightly so it doesn't wrap awkwardly */
+    }
+
+    #home-section p {
+        width: 100%; /* Forces description text to use the full screen width on mobile */
+        font-size: 0.95rem;
+    }
+}  
+
+
+.skills-terminal {
+    background: rgba(10, 15, 12, 0.7);
+    border: 1px solid rgba(0, 255, 65, 0.15);
+    border-radius: 8px;
+    padding: 28px;
+    max-width: 750px;
+    margin: 40px auto;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: left;
+}
+
+.command {
+    color: var(--green);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.status-active {
+    color: #00ff41; /* Glowing active green */
+    margin: 0 0 4px 0;
+}
+
+.status-sub {
+    color: #888888;
+    margin: 0 0 24px 0;
+    font-size: 0.9rem;
+}
+
+.tech-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tech-list li {
+    color: #e0e0e0;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+.tech-list strong {
+    color: #ffffff;
+}
+
+.check {
+    color: var(--green);
+    margin-right: 8px;
+}
+
+#main-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 24px;
+    background: #0000008b;
+}
+
+/* Brand heading text */
+.footer-brand h2 {
+    font-size: 1.2rem;
+    color: var(--green);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+/* Small precision copyright text */
+.footer-brand .copyright {
+    font-size: 0.75rem;
+    color: var(--l-grey);
+    letter-spacing: 1px;
+}
+
+/* Alignment container for your three links */
+.footer-links {
+    display: flex;
+    gap: 32px; /* Smooth spacing between each link item */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling for individual footer links */
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Adds space between the icon and text */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Interactive Hover state for links */
+.footer-links a:hover {
+    color: var(--white);
+    transform: translateY(-2px); /* Subtle lift effect when hovered */
+}

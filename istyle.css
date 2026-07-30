@@ -1,0 +1,196 @@
+:root {
+    --blue: rgb(147, 191, 242);
+    --white: #ffffff;
+    --gray: #333;
+    --cream: rgb(246, 250, 59);
+
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(25deg, var(--gray), rgba(245, 239, 245, 0.144)) no-repeat center / cover;
+    padding: 50px 5%;
+}
+
+.container {
+    position: relative;
+    height: 100%;
+    background: rgba(255, 255, 255, .1);
+    border: 2px solid rgba(255, 255, 255, .2);
+    border-radius: 30px;
+    backdrop-filter: blur(30px);
+    transform: scale(0);
+    animation: zoom-in 1s ease forwards;
+}
+
+@keyframes zoom-in {
+    100% {
+        transform: scale(1);
+    }
+}
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.animated {
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slide-in 1s ease forwards;
+    animation-delay: 1s;
+}
+
+@keyframes slide-in {
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+
+.logo,
+.logo1 {
+    font-size: 25px;
+    background: linear-gradient(45deg, #290303, rgb(45, 22, 20)) no-repeat center / cover;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 40px;
+
+}
+
+.logo1 {
+    background-color: var(--blue);
+    border-radius: 100%;
+    padding: 20px 20px;
+    margin: 20px;
+    box-shadow: 0 0 10px var(--white);
+    color: #333;
+    transition: all .7s ease;
+
+}
+
+.logo1:hover {
+    background: transparent;
+    box-shadow: 0 1px 15px var(--white);
+    color: lavender;
+    transition: all 1s ease;
+}
+
+.navbar a {
+    font-size: 18px;
+    background: linear-gradient(45deg, #290303, rgb(45, 22, 20)) no-repeat center / cover;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    border-color: #7b0a0a6f;
+    transition: all 1s ease;
+}
+
+.home {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    gap: 50px;
+    padding: 50px 5% 0;
+    background: linear-gradient(45deg, #290303, rgb(45, 22, 20)) no-repeat center / cover;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: flex;
+}
+
+.home-detail .download-social {
+    display: flex;
+    align-items: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 30px;
+    background: var(--);
+    border-radius: 40px;
+    box-shadow: 0 0 10px var(--white);
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.5s;
+    margin-top: 20px;
+}
+
+
+
+.home-detail .social-icons {
+    margin-left: 20px;
+
+}
+
+.home-detail .social-icons a {
+    display: inline-flex;
+    padding: 8px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    font-size: 20px;
+    text-decoration: none;
+    margin: 0 8px;
+    color: var(--blue);
+    margin-top: 20px;
+    transition: all .5s ease-in;
+}
+
+.home-detail .social-icons a:hover {
+    background: transparent;
+    box-shadow: 0 1 50px var(--white);
+    color: var(--gray);
+    transition: all .7s ease-in;
+    font-weight: 600;
+
+}
+
+.home-img .img-box {
+    position: relative;
+    width: 28vw;
+    height: 28vw;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--white);
+    overflow: hidden;
+    /* background-color: #9c8a75; */
+}
+
+.home-img .img-box img {
+    position: absolute;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    /* transform: scale(1.15); */
+}

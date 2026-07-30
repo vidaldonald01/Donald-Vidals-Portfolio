@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Projects Gallery | DEV_CORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@400;600&amp;family=Geist:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=JetBrains+Mono:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#690005",
+                    "on-tertiary-fixed": "#251a00",
+                    "secondary-container": "#3b4856",
+                    "tertiary-container": "#fec931",
+                    "secondary-fixed-dim": "#bac8d8",
+                    "background": "#0d1516",
+                    "surface-container": "#192122",
+                    "on-surface": "#dce4e5",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#25323e",
+                    "on-surface-variant": "#bac9cc",
+                    "inverse-on-surface": "#2a3233",
+                    "on-primary-container": "#00626e",
+                    "on-secondary-fixed-variant": "#3b4856",
+                    "primary": "#c3f5ff",
+                    "surface-container-highest": "#2e3638",
+                    "error-container": "#93000a",
+                    "on-tertiary-fixed-variant": "#594400",
+                    "on-primary-fixed": "#001f24",
+                    "inverse-primary": "#006875",
+                    "on-tertiary": "#3e2e00",
+                    "on-primary-fixed-variant": "#004f58",
+                    "surface-container-high": "#242b2d",
+                    "outline-variant": "#3b494c",
+                    "on-tertiary-container": "#6f5500",
+                    "tertiary-fixed-dim": "#f3bf26",
+                    "surface": "#0d1516",
+                    "primary-container": "#00e5ff",
+                    "surface-dim": "#0d1516",
+                    "surface-container-lowest": "#080f11",
+                    "surface-container-low": "#151d1e",
+                    "error": "#ffb4ab",
+                    "on-primary": "#00363d",
+                    "surface-variant": "#2e3638",
+                    "inverse-surface": "#dce4e5",
+                    "primary-fixed-dim": "#00daf3",
+                    "secondary-fixed": "#d6e4f5",
+                    "tertiary-fixed": "#ffdf96",
+                    "surface-tint": "#00daf3",
+                    "surface-bright": "#333a3c",
+                    "on-secondary-container": "#a9b6c7",
+                    "tertiary": "#ffeac0",
+                    "primary-fixed": "#9cf0ff",
+                    "on-background": "#dce4e5",
+                    "secondary": "#bac8d8",
+                    "outline": "#849396",
+                    "on-secondary-fixed": "#101d29"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "base": "8px",
+                    "section-gap-desktop": "120px",
+                    "container-max": "1200px",
+                    "section-gap-mobile": "64px"
+            },
+            "fontFamily": {
+                    "display": ["Geist"],
+                    "code-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "display-mobile": ["Geist"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Geist"],
+                    "headline-md": ["Geist"]
+            },
+            "fontSize": {
+                    "display": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-mobile": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0d1516;
+            color: #dce4e5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .custom-glow:hover {
+            box-shadow: 0 0 40px rgba(195, 245, 255, 0.15);
+            border-color: #c3f5ff;
+        }
+        .grid-pattern {
+            background-image: linear-gradient(#30363D 1px, transparent 1px), linear-gradient(90deg, #30363D 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes pulse-cyan {
+            0% { box-shadow: 0 0 0 0 rgba(0, 218, 243, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(0, 218, 243, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 218, 243, 0); }
+        }
+
+        .animate-fade-in-down {
+            animation: fadeInDown 0.8s ease-out forwards;
+        }
+
+        .hover-glitch:hover {
+            animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tech-tag-pulse {
+            animation: pulse-cyan 2s infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-down, 
+            .hover-glitch:hover, 
+            .reveal-on-scroll, 
+            .tech-tag-pulse,
+            .transition-all {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-background/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-4 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-2 cursor-pointer active:scale-95">
+<span class="material-symbols-outlined text-primary" data-icon="terminal">terminal</span>
+<span class="font-display text-headline-md font-bold text-primary tracking-tighter">DEV_CORE</span>
+</div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-display text-headline-md font-bold text-primary transition-colors duration-200" href="#">Projects</a>
+<a class="font-display text-headline-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Stack</a>
+<a class="font-display text-headline-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Experience</a>
+<a class="font-display text-headline-md text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Contact</a>
+</nav>
+<button class="md:hidden p-2 text-primary cursor-pointer active:scale-95" id="menuToggle">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<!-- NavigationDrawer (Mobile) -->
+<aside class="fixed inset-y-0 right-0 z-[60] flex flex-col p-6 bg-surface-container-high h-screen w-64 translate-x-full transition-transform duration-300 ease-in-out border-l border-outline-variant shadow-[-20px_0_40px_rgba(0,218,243,0.1)]" id="drawer">
+<div class="flex justify-between items-center mb-10">
+<span class="font-label-caps text-label-caps text-primary">NAVIGATION</span>
+<button class="text-on-surface-variant" onclick="toggleMenu()">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-4">
+<a class="flex items-center gap-3 p-3 font-label-caps text-label-caps text-primary border-r-2 border-primary bg-primary/5 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="code">code</span> Projects
+            </a>
+<a class="flex items-center gap-3 p-3 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="layers">layers</span> Stack
+            </a>
+<a class="flex items-center gap-3 p-3 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span> Experience
+            </a>
+<a class="flex items-center gap-3 p-3 font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span> Contact
+            </a>
+</nav>
+</aside>
+<main class="pt-32 pb-section-gap-desktop max-w-container-max mx-auto px-gutter relative">
+<!-- Technical Decor -->
+<div class="absolute top-40 right-10 hidden lg:block opacity-20 font-code-sm text-primary select-none pointer-events-none">
+<pre>SYSTEM_STATUS: ACTIVE
+DEPLOY_ENV: PROD
+VIEWPORT: GRID_12
+            </pre>
+</div>
+<!-- Section Header -->
+<div class="mb-16 border-l-2 border-primary pl-6 animate-fade-in-down">
+<div class="font-code-sm text-primary mb-2 opacity-80 uppercase tracking-widest">Selected Works [004]</div>
+<h1 class="font-display text-display md:text-display font-extrabold tracking-tighter hover-glitch cursor-default">PROJECT_GALLERY</h1>
+</div>
+<!-- Projects Feed -->
+<div class="flex flex-col gap-24">
+<!-- Project Card 1 -->
+<article class="reveal-on-scroll group relative grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center hover:scale-[1.02] active:scale-[0.98] transition-all duration-500 ease-out">
+<div class="lg:col-span-7 relative overflow-hidden bg-surface-container border border-outline-variant p-1 transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_50px_rgba(0,218,243,0.25)]">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A professional screenshot of a high-fidelity software dashboard interface featuring complex data visualizations, real-time analytics graphs, and a dark mode aesthetic. The UI uses a primary palette of electric cyan and deep charcoal. The lighting is crisp and cinematic, emphasizing the clean lines and technical precision of the developer-centric design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1FBb7G-srn8ahiVIxaKXfcg5V4t4XVCkDePYVazPWfokDxErFk2R2cytF5rFUueV5bdrHQdnrdaVIXM_2qk6sn4WlrWo9sGkibNOpLyS43SRlS48UXXyzAuGy1TfWE2By73oEZ6JOxMX_Lmapq3rFErUEIAmgItr1wFzCjcvs3YzLpTtgvpDlNtS2m7zxaFTwKDTDm2u0mg_onKCiURjfanP2KiffUbUlBoEoCFn1npm0wdgDgzYtww"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none grid-pattern"></div>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<span class="font-code-sm text-primary px-3 py-1 border border-primary/30 bg-primary/5">01</span>
+<div class="h-px flex-grow bg-outline-variant group-hover:bg-primary/30 transition-colors"></div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">KRYPTON_OS</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        A proprietary real-time operating system visualization suite built for low-latency kernel monitoring and process orchestration. Features high-density data streams and reactive node-graph mapping.
+                    </p>
+<div class="flex flex-wrap gap-3">
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface">TYPESCRIPT</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.2s;">WEBGL</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.4s;">RUST</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.6s;">WASM</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary group-hover:translate-x-2 transition-transform" href="#">
+                        VIEW_REPOS <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Project Card 2 -->
+<article class="reveal-on-scroll group relative grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center hover:scale-[1.02] active:scale-[0.98] transition-all duration-500 ease-out">
+<div class="lg:col-span-5 lg:order-1 order-2 flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<span class="font-code-sm text-primary px-3 py-1 border border-primary/30 bg-primary/5">02</span>
+<div class="h-px flex-grow bg-outline-variant group-hover:bg-primary/30 transition-colors"></div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">NEURAL_MESH_V2</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        An experimental machine learning deployment platform that automates microservice scaling based on predictive traffic models. Designed for high-availability technical infrastructure.
+                    </p>
+<div class="flex flex-wrap gap-3">
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface">GO</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.3s;">KUBERNETES</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.5s;">PYTHON</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.7s;">GRPC</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary group-hover:translate-x-2 transition-transform" href="#">
+                        ACCESS_DOCUMENTATION <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="lg:col-span-7 lg:order-2 order-1 relative overflow-hidden bg-surface-container border border-outline-variant p-1 transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_50px_rgba(0,218,243,0.25)]">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="A futuristic data center corridor illuminated with cold blue neon lighting. Servers blink with rhythmic precision as glowing fiber optic lines crawl across the ceiling like a digital nervous system. The style is sharp, cinematic architectural photography with high contrast and deep shadows, reflecting a professional DevOps and cloud infrastructure environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCka6bWUNMx7XBxcgMSNEbZkT7c0lShq2XXvVGh4exGoRToVYu_ws8dSzYLiTxyMtcojg6tgnJRujT8cltMC1b4onCtX8Wr26SV4k8NYckptgNE2hJkZVGhhBRN_5MG92ZmEH_Wib0tgE9YrNN9eYa9mDuFu0CLMflCCoWXp6-anIQ5pCPfNHAYVZteTyB4uWf7sRviCHpw0LfakGK-j-Tl1wxgZ0BwE_3rtqRCPASaJHYrBsC-4TTwUQ"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none grid-pattern"></div>
+</div>
+</div>
+</article>
+<!-- Project Card 3 -->
+<article class="reveal-on-scroll group relative grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center hover:scale-[1.02] active:scale-[0.98] transition-all duration-500 ease-out">
+<div class="lg:col-span-7 relative overflow-hidden bg-surface-container border border-outline-variant p-1 transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_50px_rgba(0,218,243,0.25)]">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" data-alt="Close-up of a high-resolution code editor screen showing elegant, color-coded syntax highlighting for a complex Rust algorithm. The font is a crisp monospaced typeface like JetBrains Mono. Subdued room lighting creates a soft bokeh effect in the background, focusing entirely on the technical beauty of the logic. The mood is calm, studious, and deeply intellectual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCd__4Ut3NLoibmMuvvo83oSzDNwiAeZnqIDxAJTHdf8-jnoXlMvmr8JPQuot5FaD4V84-_CJ0hGtRoOmpd6Qo2IaolDFothbl_gISlQ3-yv4q9xqnJmuZJN8QVyCOGQ1v6eQbQ24gt4QskVXR8bzEScIu69D7gbZOymCNinBr3D9YZgTi6t6xlFPKPXThY6jREsHNuPhtoU2IMXaA3HYhtBPa5fQJ5MourCBfG4D4RZD02UK0Y4UE1g"/>
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none grid-pattern"></div>
+</div>
+</div>
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="flex items-center gap-4">
+<span class="font-code-sm text-primary px-3 py-1 border border-primary/30 bg-primary/5">03</span>
+<div class="h-px flex-grow bg-outline-variant group-hover:bg-primary/30 transition-colors"></div>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">SYNTAX_GLOW</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        A lightweight, ultra-performant code editor component for the web with built-in LSP support for over 40 languages. Optimized for mobile editing and low-bandwidth environments.
+                    </p>
+<div class="flex flex-wrap gap-3">
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface">REACT</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.25s;">TAILWIND</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.45s;">MONACO</span>
+<span class="tech-tag-pulse font-code-sm text-label-caps px-2 py-1 bg-surface-container-highest border border-outline-variant text-on-surface" style="animation-delay: 0.65s;">NODE.JS</span>
+</div>
+<a class="inline-flex items-center gap-2 font-label-caps text-label-caps text-primary group-hover:translate-x-2 transition-transform" href="#">
+                        LIVE_DEMO <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Pagination/Load More -->
+<div class="mt-24 flex flex-col items-center gap-6">
+<button class="px-8 py-4 bg-primary text-on-primary font-label-caps text-label-caps hover:bg-primary-fixed-dim transition-colors active:scale-95 flex items-center gap-3">
+                LOAD_MORE_ARCHIVE <span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+<span class="font-code-sm text-on-surface-variant opacity-60">END_OF_CURATED_LIST</span>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-background border-t border-outline-variant w-full">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter py-12 gap-base mt-section-gap-desktop w-full max-w-container-max mx-auto">
+<div class="flex flex-col gap-2 items-center md:items-start">
+<span class="text-primary font-bold font-display text-headline-md tracking-tighter">DEV_CORE</span>
+<p class="font-code-sm text-code-sm text-on-surface-variant opacity-80">© 2024 DEV_CORE // ALL RIGHTS RESERVED</p>
+</div>
+<div class="flex gap-8 items-center mt-6 md:mt-0">
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">GITHUB</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">LINKEDIN</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-opacity opacity-80 hover:opacity-100" href="#">SOURCE</a>
+</div>
+</div>
+</footer>
+<script>
+        const menuToggle = document.getElementById('menuToggle');
+        const drawer = document.getElementById('drawer');
+
+        function toggleMenu() {
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+
+        // Scroll Reveal Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+        // Subtle parallax/tilt for cards
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                // Skip if reduced motion is preferred
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 60;
+                const rotateY = (centerX - x) / 60;
+                
+                const imgContainer = card.querySelector('.lg\\:col-span-7');
+                if(imgContainer) {
+                    imgContainer.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                }
+            });
+
+            card.addEventListener('mouseleave', () => {
+                const imgContainer = card.querySelector('.lg\\:col-span-7');
+                if(imgContainer) {
+                    imgContainer.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg)`;
+                }
+            });
+        });
+    </script>
+</body></html>

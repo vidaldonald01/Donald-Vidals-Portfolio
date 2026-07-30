@@ -1,0 +1,462 @@
+
+:root{
+    --green: rgb(32, 241, 32);
+    --white: #fff;
+    --l-grey: rgba(171, 196, 179, 0.725);
+    --l-green: #00ff41;;
+    --white: #fff;
+}
+
+body{
+    background: #383636;  
+    font-family: monospace;
+    padding: 0px;
+    margin: 0px;
+}
+#home-section {
+    padding-top: 120px; /* Gives the navbar breathing room */
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+#navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: transparent;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: rgba(19, 19, 19, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 9999;
+    padding: 15px 40px;
+}
+
+#navbar h1{
+    font-size: 1.31rem;
+    color: var(--green);
+    margin: 0;
+}
+
+#navlink ul {
+    margin: 0;
+    padding: 0;
+}
+
+
+
+#navlink li{
+    list-style: none;
+    display: inline-block;
+    padding: 4px 0px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-left: 30px;
+    
+}
+
+#navlink a{
+    text-decoration: none;
+    color: var(--l-grey);
+    transition: all .9s ease;
+}
+
+#navlink a:hover,
+#navlink a.active {
+    color: var(--white);
+    border-bottom: 2px solid var(--l-green);
+    padding-bottom: 4px;
+}
+hr{
+    border: 0.1rem solid var(--l-green);
+}
+
+/* The pill-shaped border container */
+.dev-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background-color: rgba(0, 255, 65, 0.03);
+    border: 1px solid #00ff41;
+    border-radius: 50px; /* Gives it that rounded capsule look */
+    margin-top: 10px;
+}
+
+/* The green text */
+.badge-text {
+    color: #00ff41;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+/* The dot made into a perfect circle */
+.blink-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #00ff41;
+    border-radius: 50%; /* Makes the square a circle */
+    animation: pulse 1.2s infinite ease-in-out;
+}
+
+/* The animation that fades the dot in and out smoothly */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.2;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+
+#name{
+    color: var(--green);
+
+}
+
+
+/* Base styles for mobile first */
+.hero-container {
+    display: flex;
+    flex-direction: column; /* Stacks image and text vertically on phones */
+    gap: 32px; /* Adds clean spacing between text and image */
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    color: var(--white);
+    font-size: 20px;
+}
+
+.hero-text {
+    width: 100%;
+    text-align: center; /* Centers text on mobile layout */
+}
+
+.hero-image {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+#prof-pic {
+    max-width: 100%;
+    height: 500px;
+    display: block;
+    object-fit: cover;
+    border-radius: 40px; /* Optional: smooths out picture corners */
+}
+
+/* Media Query for Tablets and Laptops (Screens wider than 768px) */
+@media (min-width: 768px) {
+    .hero-container {
+        flex-direction: row; /* Flips them side-by-side */
+        text-align: left;
+        max-width: 1200px;
+        margin: 0 auto; /* Centers the whole container on desktop */
+        gap: 64px; /* More breathing room on bigger screens */
+    }
+
+    .hero-text {
+        width: 55%; /* Text takes up a bit more than half the width */
+        text-align: left; /* Aligns text beautifully to the left */
+    }
+
+    .hero-image {
+        width: 45%; /* Image takes up the remaining space */
+    }
+}
+
+#link-btn{
+    font-size: 1.2rem;
+    width: 80%;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+    background: var(--green);
+    font-weight: bold;
+    border-radius: 17px;
+}
+
+#link-btn a{
+    color: #333;   
+    text-decoration: none;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+}
+
+#link-btn:hover{
+    box-shadow: 1px 1px 10px #c7ffb5;
+    transform: translateX(10px);
+}
+
+#arrow{
+    font-size: 1.8rem;
+    padding-left: 20px;
+    
+}
+
+#link-btn2{
+    font-size: 1.2rem;
+    width: 80%;
+    margin: auto;
+    justify-content: center;
+    align-items: center;
+    background:  rgba(0, 0, 0, 0.648);
+    font-weight: bold;
+    border-radius: 17px;
+    margin-top: 20px;
+    margin-bottom: 50px;
+}
+
+#link-btn2 a{
+    color: #fff;   
+    text-decoration: none;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 1px;
+}
+
+#link-btn2 :hover{
+    outline: 1px solid #00ff41;
+    background: #00ff4031;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(60px); 
+    border-radius: 17px;
+}
+
+/* The main wrapper goes down vertically */
+#skill-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-weight: 700;
+    padding: 20px;
+    font-size: large;
+}
+
+.section-title{
+    color: #00ff41;
+}
+
+/* The container wrapping your side-by-side items */
+.skills-row {
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap down to the next row */
+    gap: 16px;       /* Spacing between rows and columns */
+    width: 100%;
+}
+
+/* Force each skill card to take up exactly half the space minus the gap */
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Slightly brighter border to catch the light */
+    width: calc(50% - 8px); 
+    box-sizing: border-box;
+    padding: 16px;
+
+    /* Glassmorphism Blurry Effect */
+    background-color: rgba(35, 35, 35, 0.582); /* Transparent dark background */
+    backdrop-filter: blur(12px);             /* This creates the blurry glass effect */
+    -webkit-backdrop-filter: blur(12px); 
+    transition: all .9s ease;
+}
+
+.skill:hover{
+    outline: 1px solid #00ff41;
+    transition: all 1s ease;
+    background: #00ff4031;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(60px); 
+}
+
+
+.head{
+    color: #00ff41;
+    font-weight: bold;
+    font-size: 1rem;
+    padding-bottom: 10px;
+}
+
+.fa-css3-alt {
+    color: #264de4;
+    font-size: 1.7rem;
+}
+
+/* Official JavaScript Yellow */
+.fa-js {
+    color: #f7df1e;
+    font-size: 1.7rem;
+}
+
+.fa-html5 {
+    color: #e34c26; /* Official HTML5 Orange */
+    font-size: 1.7rem;
+}
+
+/* Official React Cyan */
+.fa-react {
+    color: #61dafb;
+}
+
+/* Base settings for all tech icons */
+.html-animated-logo,
+.css-animated-logo,
+.js-animated-logo {
+    display: inline-block;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Ultra smooth ease transition */
+    cursor: pointer;
+}
+
+/* 1. HTML5: Pop and Pulse Glow */
+.html-animated-logo {
+    color: #e34c26;
+}
+.html-animated-logo:hover {
+    transform: scale(1.25); /* Grows slightly bigger */
+    filter: drop-shadow(0 0 8px rgba(227, 76, 38, 0.6)); /* Generates a matching orange glow */
+}
+
+/* 2. CSS3: The Premium Float & Tilt */
+.css-animated-logo {
+    color: #264de4;
+}
+.css-animated-logo:hover {
+    transform: translateY(-8px) rotate(5deg); /* Lifts upward and tilts elegantly to the right */
+    filter: drop-shadow(0 0 8px rgba(38, 77, 228, 0.6)); /* Blue glow */
+}
+
+/* 3. JavaScript: High-Tech Flash & Lift */
+.js-animated-logo {
+    color: #f7df1e;
+}
+.js-animated-logo:hover {
+    transform: translateY(-5px) scale(1.1); /* Standard quick shift lift */
+    filter: drop-shadow(0 0 10px rgba(247, 223, 30, 0.7)); /* Bright yellow neon glow */
+}
+
+/* Custom React rotation rule */
+.react-animated-logo {
+    color: #61dafb; /* Keeps your crisp cyan color */
+    display: inline-block; /* Essential: Elements must be block/inline-block to rotate */
+    animation: spinLogo 12s linear infinite; /* Smooth, continuous 12-second loop */
+}
+
+/* Define the exact 360-degree rotation engine */
+@keyframes spinLogo {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+
+#exp{
+    background: #333;
+    outline: 1px solid var(--l-grey);
+    border-radius: 20px;
+    padding: 60px;
+    margin: 30px;
+    transition: all .91 s ease;
+}
+
+.fa-solid{
+    color: #00ff41;
+    font-size: 1.7rem;
+}
+
+.topic{
+    font-size: 1.6rem;
+    word-spacing: 2px;
+    color: var(--l-grey);
+}
+
+#exp p{
+    color: #f2e5e5;
+    font-size: large;
+    font-weight: bold;
+}
+
+#exp:hover{
+    transform: translateY(-5px);
+
+    outline: 1px solid var(--green);
+    transition: all 1s ease;
+}
+
+
+
+
+
+/* Main footer layout */
+#main-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 20px;
+    gap: 24px;
+    background: #0000008b;
+}
+
+/* Brand heading text */
+.footer-brand h2 {
+    font-size: 1.2rem;
+    color: var(--green);
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+/* Small precision copyright text */
+.footer-brand .copyright {
+    font-size: 0.75rem;
+    color: var(--l-grey);
+    letter-spacing: 1px;
+}
+
+/* Alignment container for your three links */
+.footer-links {
+    display: flex;
+    gap: 32px; /* Smooth spacing between each link item */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Styling for individual footer links */
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Adds space between the icon and text */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--green);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Interactive Hover state for links */
+.footer-links a:hover {
+    color: var(--white);
+    transform: translateY(-2px); /* Subtle lift effect when hovered */
+}

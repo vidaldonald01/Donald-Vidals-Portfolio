@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Skills &amp; Tools | DOV.DEV</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Using Inter as a close high-quality alternative for Geist in this environment -->
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #131313;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .font-headline-md { font-family: 'Inter', sans-serif; }
+        .font-headline-lg { font-family: 'Inter', sans-serif; }
+        .font-code-sm { font-family: 'JetBrains Mono', monospace; }
+        .font-label-caps { font-family: 'JetBrains Mono', monospace; }
+        
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.02;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .terminal-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        .skill-card:hover .glow-effect {
+            opacity: 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-high": "#2a2a2a",
+                      "inverse-primary": "#006e16",
+                      "surface-dim": "#131313",
+                      "on-primary-fixed": "#002203",
+                      "on-tertiary-fixed-variant": "#832700",
+                      "secondary-container": "#4b8eff",
+                      "surface-tint": "#00e639",
+                      "outline": "#84967e",
+                      "surface-variant": "#353534",
+                      "surface-container-highest": "#353534",
+                      "surface": "#131313",
+                      "primary-fixed": "#72ff70",
+                      "secondary": "#adc6ff",
+                      "tertiary-fixed": "#ffdbcf",
+                      "inverse-on-surface": "#313030",
+                      "on-tertiary-container": "#af3700",
+                      "outline-variant": "#3b4b37",
+                      "on-tertiary": "#5c1900",
+                      "on-error-container": "#ffdad6",
+                      "on-background": "#e5e2e1",
+                      "on-primary-fixed-variant": "#00530e",
+                      "primary": "#ebffe2",
+                      "error-container": "#93000a",
+                      "on-primary-container": "#007117",
+                      "on-primary": "#003907",
+                      "primary-container": "#00ff41",
+                      "surface-bright": "#3a3939",
+                      "secondary-fixed": "#d8e2ff",
+                      "surface-container": "#201f1f",
+                      "tertiary-container": "#ffd3c5",
+                      "on-secondary-fixed-variant": "#004493",
+                      "background": "#131313",
+                      "on-secondary-fixed": "#001a41",
+                      "tertiary": "#fff7f6",
+                      "inverse-surface": "#e5e2e1",
+                      "on-tertiary-fixed": "#390c00",
+                      "on-surface-variant": "#b9ccb2",
+                      "error": "#ffb4ab",
+                      "surface-container-low": "#1c1b1b",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "tertiary-fixed-dim": "#ffb59c",
+                      "on-secondary": "#002e69",
+                      "on-error": "#690005",
+                      "on-surface": "#e5e2e1",
+                      "on-secondary-container": "#00285c",
+                      "surface-container-lowest": "#0e0e0e",
+                      "primary-fixed-dim": "#00e639"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "section-padding": "128px",
+                      "gutter": "32px",
+                      "container-max": "1200px",
+                      "margin-mobile": "20px",
+                      "stack-gap": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "code-sm": ["JetBrains Mono"],
+                      "label-caps": ["JetBrains Mono"],
+                      "headline-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-base": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "code-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container">
+<div class="noise-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-md border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center h-16 px-gutter max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">terminal</span>
+<span class="font-label-caps text-label-caps tracking-tighter text-primary dark:text-primary-fixed uppercase">DOV.DEV</span>
+</div>
+<nav class="hidden md:flex gap-8">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 font-label-caps text-label-caps" href="#">Home</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 font-label-caps text-label-caps" href="#">Projects</a>
+<a class="text-primary dark:text-primary-fixed font-bold font-label-caps text-label-caps" href="#">Skills</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors duration-200 font-label-caps text-label-caps" href="#">Contact</a>
+</nav>
+<button class="md:hidden material-symbols-outlined text-on-surface-variant">menu</button>
+</div>
+</header>
+<main class="pt-32 pb-section-padding px-gutter max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="mb-24">
+<div class="flex flex-col gap-4 max-w-3xl">
+<h1 class="font-headline-lg text-headline-lg md:text-headline-lg text-on-surface">
+                    Technical <span class="text-primary-fixed">Arsenal</span>
+</h1>
+<p class="font-body-base text-body-base text-on-surface-variant max-w-xl">
+                    A curated collection of technologies, frameworks, and methodologies I've mastered to build high-performance digital experiences.
+                </p>
+</div>
+</section>
+<!-- Bento Grid Skills -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Frontend Terminal Tab -->
+<div class="md:col-span-8 group relative bg-[#141414] border border-[#262626] rounded-xl overflow-hidden flex flex-col">
+<div class="bg-[#0A0A0A] px-4 py-3 border-b border-[#262626] flex items-center justify-between">
+<div class="flex gap-2">
+<div class="terminal-dot bg-[#FF5F56]"></div>
+<div class="terminal-dot bg-[#FFBD2E]"></div>
+<div class="terminal-dot bg-[#27C93F]"></div>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface-variant opacity-50">frontend_stack.sh</span>
+</div>
+<div class="p-8 flex-grow">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="flex flex-col gap-6">
+<div>
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">React</h3>
+<span class="font-code-sm text-code-sm text-primary-fixed">95%</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[95%] transition-all duration-1000"></div>
+</div>
+<p class="mt-3 font-code-sm text-code-sm text-on-surface-variant">Hooks, Context, SSR, Component Architecture</p>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Tailwind</h3>
+<span class="font-code-sm text-code-sm text-primary-fixed">100%</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-full transition-all duration-1000"></div>
+</div>
+<p class="mt-3 font-code-sm text-code-sm text-on-surface-variant">Utility-first design, Custom Configs, Animations</p>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div>
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">JavaScript</h3>
+<span class="font-code-sm text-code-sm text-primary-fixed">90%</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[90%] transition-all duration-1000"></div>
+</div>
+<p class="mt-3 font-code-sm text-code-sm text-on-surface-variant">ES6+, Async/Await, DOM manipulation</p>
+</div>
+<div>
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Next.js</h3>
+<span class="font-code-sm text-code-sm text-primary-fixed">85%</span>
+</div>
+<div class="h-1 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-fixed w-[85%] transition-all duration-1000"></div>
+</div>
+<p class="mt-3 font-code-sm text-code-sm text-on-surface-variant">App Router, API Routes, Optimization</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Focus Status Card -->
+<div class="md:col-span-4 bg-primary-container/10 border border-primary-container/30 rounded-xl p-8 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-fixed/10 blur-3xl rounded-full"></div>
+<div>
+<span class="font-label-caps text-label-caps text-primary-fixed bg-primary-fixed/10 px-2 py-1 rounded mb-4 inline-block uppercase">Current Sprint</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Learning Node.js</h2>
+<p class="font-body-base text-body-base text-on-surface-variant">Deep diving into backend architecture, serverless functions, and database modeling with Prisma.</p>
+</div>
+<div class="mt-8">
+<div class="flex items-center gap-3 p-4 bg-black/40 border border-[#262626] rounded-lg">
+<span class="material-symbols-outlined text-primary-fixed">auto_awesome</span>
+<div>
+<p class="font-code-sm text-code-sm text-on-surface font-bold">TypeScript Mastery</p>
+<p class="font-code-sm text-[12px] text-on-surface-variant">In Progress: 75%</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Tools Column -->
+<div class="md:col-span-4 bg-[#141414] border border-[#262626] rounded-xl p-8 flex flex-col gap-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">construction</span>
+<h3 class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">Environment</h3>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">terminal</span>
+<span class="font-body-base text-body-base">VS Code</span>
+</div>
+<span class="font-code-sm text-[12px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">PRO</span>
+</li>
+<li class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">account_tree</span>
+<span class="font-body-base text-body-base">Git / Github</span>
+</div>
+<span class="font-code-sm text-[12px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">STABLE</span>
+</li>
+<li class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">design_services</span>
+<span class="font-body-base text-body-base">Figma</span>
+</div>
+<span class="font-code-sm text-[12px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">CREATIVE</span>
+</li>
+<li class="flex items-center justify-between group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">cloud_done</span>
+<span class="font-body-base text-body-base">Vercel</span>
+</div>
+<span class="font-code-sm text-[12px] text-outline opacity-0 group-hover:opacity-100 transition-opacity">DEPLOY</span>
+</li>
+</ul>
+</div>
+<!-- Visualization Area -->
+<div class="md:col-span-8 bg-[#141414] border border-[#262626] rounded-xl overflow-hidden relative min-h-[300px]">
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+
+</div>
+<div class="relative z-10 p-8 flex flex-col h-full justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Architectural Philosophy</h3>
+<p class="font-body-base text-body-base text-on-surface-variant mt-2 max-w-md">I believe in writing clean, self-documenting code that scales. Performance isn't an afterthought—it's the core.</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<span class="px-3 py-1 bg-surface-container-high border border-[#3b4b37] rounded-full font-code-sm text-code-sm text-primary-fixed">Accessiblity (A11y)</span>
+<span class="px-3 py-1 bg-surface-container-high border border-[#3b4b37] rounded-full font-code-sm text-code-sm text-primary-fixed">SEO Optimization</span>
+<span class="px-3 py-1 bg-surface-container-high border border-[#3b4b37] rounded-full font-code-sm text-code-sm text-primary-fixed">CI/CD Pipelines</span>
+<span class="px-3 py-1 bg-surface-container-high border border-[#3b4b37] rounded-full font-code-sm text-code-sm text-primary-fixed">Unit Testing</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Learning Path Section -->
+<section class="mt-32">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-12 text-center uppercase tracking-widest">Growth Roadmap</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="p-8 border border-outline-variant bg-surface-container-lowest rounded-xl flex flex-col gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary-fixed">school</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface">Node.js Mastery</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Focusing on Event Loop mechanics and distributed systems for scalable backends.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">Target: Q3 2024</span>
+<span class="material-symbols-outlined text-primary-fixed text-sm">trending_up</span>
+</div>
+</div>
+<div class="p-8 border border-outline-variant bg-surface-container-lowest rounded-xl flex flex-col gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">database</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface">PostgreSQL &amp; Prisma</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Refining relational database design and advanced query optimization techniques.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">Target: Q4 2024</span>
+<span class="material-symbols-outlined text-primary-fixed text-sm">trending_up</span>
+</div>
+</div>
+<div class="p-8 border border-outline-variant bg-surface-container-lowest rounded-xl flex flex-col gap-4">
+<div class="w-12 h-12 rounded-lg bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed">cloud_queue</span>
+</div>
+<h4 class="font-headline-md text-[20px] text-on-surface">AWS Cloud Ops</h4>
+<p class="font-body-base text-body-base text-on-surface-variant">Exploring Lambda, S3, and CloudFront for high-availability deployments.</p>
+<div class="mt-auto pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase">Target: Q1 2025</span>
+<span class="material-symbols-outlined text-primary-fixed text-sm">trending_up</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-padding border-t border-outline-variant bg-surface dark:bg-surface-container-lowest">
+<div class="flex flex-col md:flex-row justify-between items-center px-gutter max-w-container-max mx-auto">
+<div class="flex flex-col items-center md:items-start gap-2 mb-8 md:mb-0">
+<span class="font-label-caps text-label-caps text-primary uppercase">DOV.DEV</span>
+<span class="font-code-sm text-[10px] text-on-surface-variant">© 2024 DOV.DEV | BUILT WITH PRECISION</span>
+</div>
+<div class="flex gap-12">
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest opacity-50">Social</span>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">GITHUB</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">LINKEDIN</a>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest opacity-50">Project</span>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">SOURCE</a>
+<a class="font-code-sm text-code-sm text-on-surface-variant hover:text-primary transition-colors opacity-80 hover:opacity-100" href="#">RESOURCES</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple entry animation for progress bars
+        document.addEventListener('DOMContentLoaded', () => {
+            const progressBars = document.querySelectorAll('.h-full.bg-primary-fixed');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const targetWidth = entry.target.style.width;
+                        entry.target.style.width = '0%';
+                        setTimeout(() => {
+                            entry.target.style.width = targetWidth;
+                        }, 200);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            progressBars.forEach(bar => observer.observe(bar));
+        });
+    </script>
+</body></html>
